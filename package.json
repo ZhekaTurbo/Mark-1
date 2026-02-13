@@ -1,0 +1,17 @@
+{
+  "name": "valentines-day-page",
+  "version": "1.0.0",
+  "description": "Простой одностраничный сайт ко Дню святого Валентина с убегающей кнопкой «Нет».",
+  "private": true,
+  "scripts": {},
+  "keywords": [
+    "valentine",
+    "14february",
+    "romantic",
+    "landing"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {}
+}
+

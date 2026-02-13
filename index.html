@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 февраля</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #0b1120;
+      --card-border: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #60a5fa;
+      --danger-soft: #64748b;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --yes-color: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1f2937 0%, var(--bg-color) 40%, #020617 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .sparks-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spark {
+      position: absolute;
+      width: 4px;
+      height: 16px;
+      background: radial-gradient(circle at center, rgba(191, 219, 254, 0.95), transparent 70%);
+      opacity: 0;
+      filter: blur(1px);
+      transform-origin: center;
+      box-shadow:
+        0 0 8px rgba(191, 219, 254, 0.5),
+        0 0 14px rgba(37, 99, 235, 0.25);
+      animation: sparkFloat linear forwards;
+    }
+
+    @keyframes sparkFloat {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.9);
+      }
+      10% {
+        opacity: 0.55;
+      }
+      55% {
+        opacity: 0.35;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x, 10px), -120vh, 0) scale(1.25);
+      }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(18px);
+      padding: 26px 24px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.confirmed::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.94);
+      animation: confirmRing 800ms ease-out forwards;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.4rem, 5vw, 3rem);
+      margin-bottom: 8px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+      font-weight: 600;
+      color: var(--accent-soft);
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-label {
+      font-family: "Dancing Script", cursive;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-unit {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 65px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .timer-value {
+      font-family: "Dancing Script", cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      line-height: 1.2;
+      display: block;
+    }
+
+    .timer-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .timer-separator {
+      font-size: 1.4rem;
+      color: var(--accent-soft);
+      opacity: 0.5;
+      align-self: center;
+      margin: 0 -4px;
+    }
+
+    @media (max-width: 480px) {
+      .countdown-timer {
+        gap: 8px;
+      }
+
+      .timer-unit {
+        padding: 8px 10px;
+        min-width: 55px;
+      }
+
+      .timer-value {
+        font-size: 1.4rem;
+      }
+
+      .timer-label {
+        font-size: 0.65rem;
+      }
+
+      .timer-separator {
+        font-size: 1.2rem;
+      }
+    }
+
+    .image-frame {
+      margin: 0 auto 20px;
+      width: min(260px, 70vw);
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      padding: 4px;
+      background: linear-gradient(135deg, #1f2937, #020617);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .image-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .image-inner::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        conic-gradient(
+          from 0deg,
+          #2563eb,
+          #22c55e,
+          #a855f7,
+          #f97316,
+          #2563eb
+        );
+      opacity: 0.9;
+      filter: blur(18px);
+      transform-origin: center;
+      animation: bearGradientSpin 8s linear infinite;
+    }
+
+    @keyframes bearGradientSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes confirmRing {
+      0% {
+        opacity: 0.9;
+        transform: scale(0.94);
+      }
+      60% {
+        opacity: 0.5;
+        transform: scale(1.02);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+    }
+
+    .image-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .image-placeholder {
+      padding: 18px;
+      font-size: 0.9rem;
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    .question {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(1.2rem, 2vw, 1.4rem);
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 4px;
+      height: 46px;
+    }
+
+    button {
+      position: relative;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.65);
+    }
+
+    button span {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    button:active span {
+      transform: translateY(1px);
+    }
+
+    .btn-yes {
+      background: var(--yes-color);
+      color: #022c22;
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 32px rgba(22, 163, 74, 0.45);
+    }
+
+    .btn-yes:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 8px 16px rgba(22, 163, 74, 0.45);
+    }
+
+    .btn-no {
+      background: #020617;
+      color: var(--danger-soft);
+      border: 1px solid #1f2937;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.7);
+      position: absolute;
+      will-change: transform, left, top;
+      transition:
+        opacity 140ms ease,
+        transform 140ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .btn-no:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-no.teleport-out {
+      opacity: 0;
+      transform: scale(0.7);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.6);
+    }
+
+    .btn-no.teleport-in {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .btn-no.pop {
+      animation: noButtonPop 260ms ease-out forwards;
+    }
+
+    @keyframes noButtonPop {
+      0% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        filter: blur(0);
+      }
+      40% {
+        transform: scale(1.08) translateY(-2px);
+        opacity: 1;
+        filter: blur(0);
+      }
+      100% {
+        transform: scale(0.4) translateY(-14px);
+        opacity: 0;
+        filter: blur(3px);
+      }
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .answer-text {
+      margin-top: 14px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.1rem;
+      min-height: 1.3em;
+      color: var(--accent-soft);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .answer-text.hidden {
+      opacity: 0;
+    }
+
+    .answer-text.show {
+      animation: fadeInUp 0.35s ease forwards;
+    }
+
+    .warning-text {
+      margin-top: 10px;
+      font-family: "Dancing Script", cursive;
+      font-size: 0.95rem;
+      min-height: 1.2em;
+      color: #fbbf24;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .warning-text.hidden {
+      opacity: 0;
+    }
+
+    .warning-text.show {
+      animation: fadeInUp 0.35s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        align-items: flex-start;
+      }
+
+      .wrapper {
+        padding: 12px 10px 18px;
+      }
+
+      .card {
+        padding: 14px 12px 14px;
+        border-radius: 16px;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 6vw, 2.2rem);
+        margin-bottom: 2px;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+      }
+
+      .image-frame {
+        width: min(210px, 78vw);
+        margin-bottom: 10px;
+      }
+
+      .question {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+      }
+
+      .buttons {
+        gap: 10px;
+        height: 40px;
+        margin-bottom: 0;
+      }
+
+      button {
+        padding-inline: 14px;
+        font-size: 0.95rem;
+      }
+
+      .answer-text,
+      .warning-text {
+        font-size: 0.9rem;
+      }
+
+      .countdown-timer {
+        margin-bottom: 4px;
+      }
+
+      .countdown-label {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparks-layer" aria-hidden="true" id="sparks"></div>
+
+  <main class="wrapper">
+    <section class="card" aria-label="Вопрос на 14 февраля">
+      <div class="card-inner">
+        <h1>14 февраля</h1>
+        <p class="subtitle">Будешь моей валентинкой?</p>
+
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="timer-unit">
+            <span class="timer-value" id="days">0</span>
+            <span class="timer-label">дней</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-value" id="hours">0</span>
+            <span class="timer-label">часов</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-value" id="minutes">0</span>
+            <span class="timer-label">минут</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-value" id="seconds">0</span>
+            <span class="timer-label">секунд</span>
+          </div>
+        </div>
+        <p class="countdown-label">Время на решение</p>
+
+        <div class="image-frame">
+          <div class="image-inner">
+            <img
+              src="Bear.png"
+              alt="Плюшевый мишка"
+              id="main-photo"
+            />
+          </div>
+        </div>
+
+        <p class="question">Ответишь?</p>
+
+        <div class="buttons">
+          <button class="btn-yes" id="yes-btn">
+            <span>Да</span>
+          </button>
+          <button class="btn-no" id="no-btn">
+            <span>Нет</span>
+          </button>
+        </div>
+
+        <p class="answer-text hidden" id="answer-text"></p>
+        <p class="warning-text hidden" id="warning-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="tracker.js"></script>
+  <script>
+    // Инициализация трекера ответов
+    const tracker = new ResponseTracker();
+
+    // Таймер обратного отсчёта до 14 февраля
+    (function initCountdown() {
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+
+      function updateCountdown() {
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        let targetDate = new Date(currentYear, 1, 14, 0, 0, 0); // 14 февраля текущего года
+
+        // Если 14 февраля уже прошло в этом году, берём следующий год
+        if (now > targetDate) {
+          targetDate = new Date(currentYear + 1, 1, 14, 0, 0, 0);
+        }
+
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          // Если дата прошла, показываем нули
+          daysEl.textContent = "0";
+          hoursEl.textContent = "0";
+          minutesEl.textContent = "0";
+          secondsEl.textContent = "0";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        daysEl.textContent = days;
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minutesEl.textContent = String(minutes).padStart(2, "0");
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+      }
+
+      // Обновляем сразу и затем каждую секунду
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    const noBtn = document.getElementById("no-btn");
+    const yesBtn = document.getElementById("yes-btn");
+    const answerText = document.getElementById("answer-text");
+    const warningText = document.getElementById("warning-text");
+    const questionEl = document.querySelector(".question");
+    const cardEl = document.querySelector(".card");
+    const sparksLayer = document.getElementById("sparks");
+
+    let moveCount = 0;
+    let noAttempts = 0;
+    let isTeleporting = false;
+
+    // Проверка, находится ли кнопка "Нет" за кнопкой "Да"
+    function isNoButtonBehindYes() {
+      const noRect = noBtn.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+      
+      // Проверяем пересечение по X и Y
+      const horizontalOverlap = 
+        noRect.left < yesRect.right && noRect.right > yesRect.left;
+      const verticalOverlap = 
+        noRect.top < yesRect.bottom && noRect.bottom > yesRect.top;
+      
+      return horizontalOverlap && verticalOverlap;
+    }
+
+    // Показать предупреждение
+    function showWarning(message) {
+      warningText.textContent = message;
+      warningText.classList.remove("hidden");
+      warningText.classList.remove("show");
+      void warningText.offsetWidth;
+      warningText.classList.add("show");
+    }
+
+    // Скрыть кнопку "Нет"
+    function hideNoButton() {
+      noBtn.style.opacity = "0";
+      noBtn.style.pointerEvents = "none";
+      noBtn.style.visibility = "hidden";
+      setTimeout(() => {
+        noBtn.style.display = "none";
+      }, 300);
+    }
+
+    // Плавающие искры на фоне
+    (function initSparks() {
+      if (!sparksLayer) return;
+
+      const SPARKS = 28;
+
+      for (let i = 0; i < SPARKS; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+
+        const startX = Math.random() * 100;
+        const delay = Math.random() * -25;
+        const duration = 18 + Math.random() * 16;
+        const driftX = (Math.random() - 0.5) * 50;
+
+        spark.style.left = startX + "vw";
+        spark.style.bottom = "-30px";
+        spark.style.animationDuration = duration + "s";
+        spark.style.animationDelay = delay + "s";
+        spark.style.setProperty("--drift-x", driftX + "px");
+
+        sparksLayer.appendChild(spark);
+      }
+    })();
+
+    function moveNoButton(event) {
+      if (isTeleporting || noBtn.disabled) return;
+
+      const containerRect = document
+        .querySelector(".buttons")
+        .getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const padding = 10;
+      const maxX = containerRect.width - btnRect.width - padding;
+      const maxY = containerRect.height - btnRect.height;
+
+      // Случайная позиция в пределах карточки
+      const newX = padding + Math.random() * Math.max(maxX, 0);
+      const newY = Math.random() * Math.max(maxY, 0);
+
+      isTeleporting = true;
+      noBtn.classList.remove("teleport-in");
+      noBtn.classList.add("teleport-out");
+
+      setTimeout(() => {
+        // переключаемся в систему координат контейнера
+        const offsetLeft = newX;
+        const offsetTop = newY;
+
+        noBtn.style.left = offsetLeft + "px";
+        noBtn.style.top = offsetTop + "px";
+
+        noBtn.classList.remove("teleport-out");
+        // принудительный рефлоу, чтобы переход отработал
+        void noBtn.offsetWidth;
+        noBtn.classList.add("teleport-in");
+
+        setTimeout(() => {
+          noBtn.classList.remove("teleport-in");
+          isTeleporting = false;
+        }, 180);
+      }, 120);
+
+      moveCount++;
+      noAttempts++;
+
+      // Показываем сообщения в зависимости от количества попыток
+      if (noAttempts === 1) {
+        // Первая попытка - ничего не показываем
+      } else if (noAttempts === 2) {
+        showWarning("Ответ «Нет» не принимается. Попробуй ещё раз.");
+      } else if (noAttempts === 3) {
+        showWarning("Технически «Нет» не принимается.");
+      } else if (noAttempts >= 4) {
+        showWarning("Технически «Нет» не принимается.");
+        setTimeout(() => {
+          hideNoButton();
+        }, 1500);
+      }
+    }
+
+    // Кнопка "Нет" убегает при наведении и попытке клика
+    ["mouseenter", "pointerdown", "touchstart"].forEach((evtName) => {
+      noBtn.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        moveNoButton(e);
+      });
+    });
+
+    yesBtn.addEventListener("click", async (e) => {
+      // Проверяем, была ли кнопка "Нет" за "Да" в момент клика
+      const wasNoBehindYes = isNoButtonBehindYes();
+      
+      if (wasNoBehindYes && noAttempts < 4) {
+        // Если "Нет" была за "Да" и это случайный клик - считаем как попытку нажать "Нет"
+        noAttempts++;
+        
+        if (noAttempts === 2) {
+          showWarning("Ответ «Нет» не принимается. Попробуй ещё раз.");
+        } else if (noAttempts === 3) {
+          showWarning("Технически «Нет» не принимается.");
+        } else if (noAttempts >= 4) {
+          showWarning("Технически «Нет» не принимается.");
+          setTimeout(() => {
+            hideNoButton();
+          }, 1500);
+        }
+        
+        // Не записываем ответ, если это был случайный клик
+        return;
+      }
+
+      // Записываем ответ только если это был намеренный клик на "Да"
+      await tracker.recordResponse({
+        answer: "Да",
+        ip: await getClientIP()
+      });
+
+      answerText.textContent = "Ответ зафиксирован.";
+      answerText.classList.remove("hidden");
+      answerText.classList.remove("show");
+      // Перезапускаем анимацию
+      void answerText.offsetWidth;
+      answerText.classList.add("show");
+
+      // Скрываем предупреждение при финальном ответе
+      warningText.classList.add("hidden");
+      warningText.classList.remove("show");
+
+      // Финальное состояние: кнопки больше недоступны
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+      yesBtn.style.opacity = "0.75";
+      yesBtn.style.cursor = "default";
+
+      if (questionEl) {
+        questionEl.textContent = "Решение принято.";
+      }
+
+      if (cardEl) {
+        cardEl.classList.remove("confirmed");
+        // принудительный рефлоу, чтобы анимация перезапустилась
+        void cardEl.offsetWidth;
+        cardEl.classList.add("confirmed");
+      }
+
+      // эффект "лопания" кнопки "Нет"
+      noBtn.classList.remove("teleport-in", "teleport-out");
+      void noBtn.offsetWidth;
+      noBtn.classList.add("pop");
+      noBtn.addEventListener(
+        "animationend",
+        () => {
+          noBtn.style.visibility = "hidden";
+        },
+        { once: true }
+      );
+    });
+
+    // Получение IP адреса (через внешний сервис)
+    async function getClientIP() {
+      try {
+        const response = await fetch('https://api.ipify.org?format=json');
+        const data = await response.json();
+        return data.ip;
+      } catch (e) {
+        return 'unknown';
+      }
+    }
+  </script>
+</body>
+</html>
+
